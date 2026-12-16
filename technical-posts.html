@@ -9,12 +9,12 @@
   <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Pixelify+Sans:wght@400;500;600&family=VT323&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
-<body>
+<body class="theme-pixel">
   <a class="skip" href="#main">Skip to content</a>
-  <canvas id="bg" aria-hidden="true"></canvas>
+  <canvas id="solar" aria-hidden="true"></canvas>
 
   <header class="site-nav">
     <a class="brand" href="index.html" aria-label="Home"><img src="assets/girl-icon.svg" alt=""><span class="brand-name">Srushti Chaukhande</span></a>
@@ -27,67 +27,115 @@
 
   <main id="main">
     <header class="page-head">
-      <h1 class="page-title">Writing</h1>
-      <p class="hero-lede">Posts organized by categories of my mind.</p>
+      <div class="px-bubble">
+        <h1 class="page-title">Writing</h1>
+        <p class="hero-lede">posts organized by categories of my mind.</p>
+        <p class="px-aside">no AI was harmed in the making of these write-ups.</p>
+      </div>
     </header>
 
     <div class="col shelves" data-column>
-      <section class="shelf" id="technical" aria-labelledby="technical-h">
-        <div class="bookcase">
+      <div class="bookcase">
           <div class="bookcase-top" aria-hidden="true">
+            <div class="blooms">
+              <span class="bloom" data-sprite="puff" data-stem="7" style="left: 4%"></span>
+              <span class="bloom" data-sprite="flower" data-stem="3" style="left: 9%"></span>
+              <span class="bloom" data-sprite="bud" data-stem="1" style="left: 13%"></span>
+              <span class="bloom" data-sprite="flower" data-stem="5" style="left: 62%"></span>
+              <span class="bloom" data-sprite="flower" data-stem="2" style="left: 84%"></span>
+              <span class="bloom" data-sprite="puff" data-stem="5" style="left: 89%"></span>
+              <span class="bloom" data-sprite="bud" data-stem="3" style="left: 94%"></span>
+              <span class="seed" style="left: 5.5%; --d: 0s"></span>
+              <span class="seed" style="left: 6%; --d: -3.2s"></span>
+              <span class="seed" style="left: 90.5%; --d: -1.6s"></span>
+              <span class="seed" style="left: 91%; --d: -5s"></span>
+            </div>
             <div class="cat-run">
-              <svg class="cat" viewBox="0 0 84 50" focusable="false">
-                <path class="cat-tail" d="M14 26C6 24 3 16 6 8C7 5 10 5 10 8C9 14 11 19 17 21"/>
-                <g class="cat-legs">
-                  <rect class="leg-a" x="18" y="30" width="5" height="16" rx="2.5"/>
-                  <rect class="leg-b" x="25" y="30" width="5" height="16" rx="2.5"/>
-                  <rect class="leg-b" x="46" y="30" width="5" height="16" rx="2.5"/>
-                  <rect class="leg-a" x="53" y="30" width="5" height="16" rx="2.5"/>
-                </g>
-                <ellipse class="cat-body" cx="37" cy="27" rx="23" ry="11"/>
-                <g class="cat-head">
-                  <path class="cat-body" d="M56 12L58 2L64 9L70 9L76 2L77 13C80 17 80 23 76 27C72 31 62 31 58 27C54 23 54 16 56 12Z"/>
-                  <path class="cat-inner-ear" d="M59.5 7L60 11L62.5 9.5ZM74.5 7L74 11L71.5 9.5Z"/>
-                  <ellipse class="cat-eye" cx="63.5" cy="18" rx="2" ry="2.4"/>
-                  <ellipse class="cat-eye" cx="71.5" cy="18" rx="2" ry="2.4"/>
-                  <path class="cat-nose" d="M66.6 22.4H68.4L67.5 23.6Z"/>
-                  <path class="cat-whisker" d="M74 23L84 21.5M74 24.5L84 25.5M61 23L51 21.5M61 24.5L51 25.5"/>
-                  <path class="cat-collar" d="M58 26.5C62 30 72 30 76.5 26.5"/>
-                  <circle class="cat-bell" cx="67.5" cy="30" r="1.8"/>
-                </g>
-              </svg>
+              <span class="cat-say">mrrp</span>
+              <div class="cat-flip">
+                <svg class="cat" viewBox="0 0 100 66" focusable="false">
+                  <path class="cat-tail" d="M22 36C10 35 5 24 8 13C9 8 14 8 14 12C12 20 15 28 24 31"/>
+                  <g class="leg leg-far leg-back"><rect x="26" y="38" width="7" height="24" rx="3.5"/></g>
+                  <g class="leg leg-far leg-front"><rect x="62" y="38" width="7" height="24" rx="3.5"/></g>
+                  <g class="cat-torso">
+                    <ellipse class="fur" cx="46" cy="37" rx="27" ry="13"/>
+                    <path class="fur-light" d="M30 30C38 26 52 25 62 28" />
+                  </g>
+                  <g class="leg leg-near leg-back"><rect x="33" y="38" width="7.5" height="24" rx="3.75"/></g>
+                  <g class="leg leg-near leg-front"><rect x="69" y="38" width="7.5" height="24" rx="3.75"/></g>
+                  <g class="cat-head">
+                    <path class="fur" d="M66 18L67 4L75 12H83L91 4L92 18C96 23 96 31 90 36C85 40 73 40 68 36C62 31 62 23 66 18Z"/>
+                    <path class="ear-in" d="M68.5 8L69 15L73.5 12.5ZM89.5 8L89 15L84.5 12.5Z"/>
+                    <g class="cat-eyes">
+                      <ellipse class="eye" cx="73.5" cy="24" rx="3" ry="3.6"/><ellipse class="eye" cx="84.5" cy="24" rx="3" ry="3.6"/>
+                      <ellipse class="pupil" cx="74.3" cy="24" rx="1" ry="2.8"/><ellipse class="pupil" cx="85.3" cy="24" rx="1" ry="2.8"/>
+                    </g>
+                    <path class="nose" d="M77.8 29.5H81.2L79.5 31.5Z"/>
+                    <path class="mouth" d="M79.5 31.5Q78 33.5 76.5 32.5M79.5 31.5Q81 33.5 82.5 32.5"/>
+                    <path class="whisker" d="M87 30L99 28M87 32L99 33M72 30L60 28M72 32L60 33"/>
+                    <path class="collar" d="M67 36C72 40.5 86 40.5 91 36"/>
+                    <circle class="bell" cx="79" cy="40.5" r="2.4"/>
+                  </g>
+                </svg>
+              </div>
             </div>
           </div>
-          <div class="bookcase-bay">
-            <div class="shelf-row">
-              <div class="book book--ghost" aria-hidden="true"><span class="book-title">still being written&hellip;</span></div>
-              <ul class="books" id="posts-technical">
-                <li><a class="book book--slate" href="finding-bugs-that-dont-crash.html" style="--h: 268px; --w: 74px">
-                  <span class="book-num">No. 2</span>
-                  <span class="book-title">Finding Bugs That Don't Crash</span>
-                  <span class="book-date">Apr 2026</span>
-                  <span class="book-slip">What happens when code does everything right but says the wrong thing.<em>Read &rarr;</em></span>
-                </a></li>
-                <li><a class="book book--clay" href="the-case-of-the-vanishing-memory.html" style="--h: 292px; --w: 80px">
-                  <span class="book-num">No. 1</span>
-                  <span class="book-title">The Case of the Vanishing Memory</span>
-                  <span class="book-date">Feb 2026</span>
-                  <span class="book-slip">A memory leak that only showed itself after everyone else went to sleep.<em>Read &rarr;</em></span>
-                </a></li>
-              </ul>
+          <section class="shelf" id="empirical" aria-labelledby="empirical-h">
+            <div class="bookcase-bay">
+              <h2 class="shelf-plate" id="empirical-h">Empirical Department</h2>
+              <div class="shelf-row">
+                <div class="book book--ghost" aria-hidden="true"><span class="book-title">still being written&hellip;</span></div>
+                <ul class="books" id="posts-empirical">
+                  <li><a class="book book--slate" href="finding-bugs-that-dont-crash.html" style="--h: 268px; --w: 74px">
+                    <span class="book-num">No. 2</span>
+                    <span class="book-title">Finding Bugs That Don't Crash</span>
+                    <span class="book-date">Apr 2026</span>
+                    <span class="book-slip">What happens when code does everything right but says the wrong thing.<em>Read &rarr;</em></span>
+                  </a></li>
+                  <li><a class="book book--clay" href="the-case-of-the-vanishing-memory.html" style="--h: 292px; --w: 80px">
+                    <span class="book-num">No. 1</span>
+                    <span class="book-title">The Case of the Vanishing Memory</span>
+                    <span class="book-date">Feb 2026</span>
+                    <span class="book-slip">A memory leak that only showed itself after everyone else went to sleep.<em>Read &rarr;</em></span>
+                  </a></li>
+                </ul>
+              </div>
             </div>
+            <div class="shelf-board" aria-hidden="true"></div>
+          </section>
+          <section class="shelf" id="mindfulness" aria-labelledby="mindfulness-h">
+            <div class="bookcase-bay">
+              <h2 class="shelf-plate" id="mindfulness-h">Mindfulness</h2>
+              <span class="shelf-pot" data-sprite="pot" data-head="puff" aria-hidden="true"></span>
+              <div class="shelf-row">
+                <div class="book book--ghost" aria-hidden="true"><span class="book-title">still steeping&hellip;</span></div>
+                <ul class="books" id="posts-mindfulness"></ul>
+              </div>
+            </div>
+            <div class="shelf-board" aria-hidden="true"></div>
+          </section>
+          <section class="shelf" id="life" aria-labelledby="life-h">
+            <div class="bookcase-bay">
+              <h2 class="shelf-plate" id="life-h">How to do Life</h2>
+              <span class="shelf-pot" data-sprite="pot" data-head="flower" aria-hidden="true"></span>
+              <div class="shelf-row">
+                <div class="book book--ghost" aria-hidden="true"><span class="book-title">still figuring it out&hellip;</span></div>
+                <ul class="books" id="posts-life"></ul>
+              </div>
+            </div>
+            <div class="shelf-board" aria-hidden="true"></div>
+          </section>
+          <div class="bookcase-plinth" aria-hidden="true">
+            <span class="bloom" data-sprite="flower" data-stem="4" style="left: -58px"></span>
+            <span class="bloom" data-sprite="puff" data-stem="8" style="left: -36px"></span>
+            <span class="bloom" data-sprite="flower" data-stem="6" style="right: -50px"></span>
+            <span class="bloom" data-sprite="bud" data-stem="2" style="right: -72px"></span>
           </div>
-          <div class="shelf-board">
-            <h2 class="shelf-plate" id="technical-h">Technical Posts</h2>
-          </div>
-          <div class="bookcase-plinth" aria-hidden="true"></div>
-        </div>
-      </section>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer" id="contact">
-    <div class="bayes-slot" aria-hidden="true"></div>
     <nav class="footer-links" aria-label="Elsewhere">
       <a href="mailto:srushti.decoder@gmail.com">Email</a>
       <a href="https://github.com/awe-srush" target="_blank" rel="noreferrer">GitHub</a>
@@ -97,7 +145,9 @@
     <p><img src="assets/girl-icon.svg" alt="">&copy; 2026 Srushti Chaukhande</p>
   </footer>
 
-  <script src="background.js"></script>
+  <script src="solar.js"></script>
+  <script src="pixel.js"></script>
+  <script src="cat.js"></script>
   <script data-goatcounter="https://srushti.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

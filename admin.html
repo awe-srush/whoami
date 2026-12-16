@@ -165,7 +165,9 @@
         <div class="meta-field">
           <label>Category</label>
           <select id="postCategory">
-            <option value="technical">Technical Posts</option>
+            <option value="empirical">Empirical Department</option>
+            <option value="mindfulness">Mindfulness</option>
+            <option value="life">How to do Life</option>
           </select>
         </div>
         <div class="meta-field">
@@ -719,7 +721,7 @@
 
     // ── Build post HTML ───────────────────────
 
-    const TAGS = { blog: 'blog', technical: 'technical', both: 'blog · technical' };
+    const TAGS = { empirical: 'empirical department', mindfulness: 'mindfulness', life: 'how to do life', technical: 'technical', blog: 'blog' };
 
     function buildPostHTML(title, date, number, bodyHTML, desc, category) {
       const tmp = document.createElement('div');
@@ -751,7 +753,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body class="theme-notebook">
   <a class="skip" href="#main">Skip to content</a>
@@ -822,7 +824,7 @@ ${tocHTML}
 
     // ── Build card / Insert ───────────────────
 
-    // The Writing page (technical-posts.html) is a bookshelf per category: each post is a book spine.
+    // The Writing page (technical-posts.html) is one bookcase with a shelf per category; each post is a book on it.
     // Colour and size come from the post number / slug, so a book never changes once shelved.
     const SPINES = ['clay', 'slate', 'olive', 'ink', 'paper'];
     const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -842,8 +844,10 @@ ${tocHTML}
             </a></li>`;
     }
 
-    function insertRow(pageHTML, rowHTML) {
-      return pageHTML.replace(/(<ul class="books" id="posts-technical"[^>]*>)/, '$1' + rowHTML);
+    function insertRow(pageHTML, rowHTML, category) {
+      const shelf = new RegExp(`(<ul class="books" id="posts-${category}"[^>]*>)`);
+      if (!shelf.test(pageHTML)) throw new Error(`No "${category}" shelf on the Writing page`);
+      return pageHTML.replace(shelf, '$1' + rowHTML);
     }
 
     // ── Preview ───────────────────────────────
@@ -885,12 +889,12 @@ ${tocHTML}
         const postHTML = buildPostHTML(title, date, number, body, desc, category);
         await putFile(filename, postHTML, `Add post: ${title}`);
 
-        // every post is listed on the Writing page; for now there is one shelf (Technical Posts)
+        // every post goes on its category's shelf on the Writing page
         const target = 'technical-posts.html';
         const file = await getFile(target);
         if (!file) throw new Error('Could not fetch ' + target);
         const currentContent = decodeURIComponent(escape(atob(file.content)));
-        const updatedContent = insertRow(currentContent, buildRowHTML(slug, title, desc, date, number));
+        const updatedContent = insertRow(currentContent, buildRowHTML(slug, title, desc, date, number), category);
         await putFile(target, updatedContent, `Add "${title}" to ${target}`, file.sha);
 
         showStatus('publishStatus', 'success',
