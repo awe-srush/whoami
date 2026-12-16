@@ -18,9 +18,10 @@
     return;
   }
 
-  // the custom paper/ink themes are served from the live site; locally fall back to giscus' own
-  const live = location.hostname.endsWith('github.io');
-  const themeUrl = (t) => (live ? `https://awe-srush.github.io/whoami/giscus-${t}.css` : t === 'dark' ? 'dark_dimmed' : 'light');
+  // the custom themes are fetched by giscus from this site, so they only work once it's live
+  // on https (srushtichaukhande.dev); locally fall back to giscus' own light/dark
+  const live = location.protocol === 'https:';
+  const themeUrl = (t) => (live ? new URL(`giscus-${t}.css`, location.href).href : t === 'dark' ? 'dark_dimmed' : 'light');
   const current = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
   const s = document.createElement('script');

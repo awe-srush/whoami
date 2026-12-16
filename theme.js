@@ -1,12 +1,11 @@
 /* Light/dark theme. Loaded in <head> so the page never flashes the wrong colours.
-   With no saved choice the site follows the system setting. */
+   Every page opens in its own default: dark where <html data-default-theme="dark">
+   (the Writing page and posts), light everywhere else (the home page). The toggle
+   switches the page you're on; nothing is remembered between pages or visits. */
 (() => {
   'use strict';
-  const KEY = 'site:theme';
   const root = document.documentElement;
-  const system = matchMedia('(prefers-color-scheme: dark)');
 
-  const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const apply = (theme) => {
     root.dataset.theme = theme;
     document.querySelectorAll('.theme-toggle').forEach((b) => {
@@ -15,16 +14,13 @@
     });
   };
 
-  apply(saved() || (system.matches ? 'dark' : 'light'));
-  system.addEventListener('change', (e) => { if (!saved()) apply(e.matches ? 'dark' : 'light'); });
+  apply(root.dataset.defaultTheme || 'light');
 
   document.addEventListener('DOMContentLoaded', () => {
     apply(root.dataset.theme);
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.theme-toggle')) return;
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(KEY, next); } catch { /* private mode: still switch */ }
-      apply(next);
+      apply(root.dataset.theme === 'dark' ? 'light' : 'dark');
     });
   });
 })();

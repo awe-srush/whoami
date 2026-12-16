@@ -239,6 +239,7 @@
   <script>
     const OWNER = 'awe-srush';
     const REPO = 'whoami';
+    const SITE = 'srushtichaukhande.dev';
     const BRANCH = 'main';
     const API = 'https://api.github.com';
     const editor = document.getElementById('editorContent');
@@ -742,7 +743,7 @@
       const tag = TAGS[category] || category || 'blog';
 
       return `<!doctype html>
-<html lang="en">
+<html lang="en" data-default-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -752,14 +753,12 @@
   <script src="theme.js"><\/script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
-<body class="theme-notebook">
+<body class="theme-pixel theme-post">
   <a class="skip" href="#main">Skip to content</a>
-  <canvas id="leaves" aria-hidden="true"></canvas>
-  <div class="notebook-holes" aria-hidden="true"></div>
-  <div class="notebook-margin" aria-hidden="true"></div>
+  <canvas id="solar" aria-hidden="true"></canvas>
 
   <header class="site-nav">
     <a class="brand" href="index.html" aria-label="Home"><img src="assets/girl-icon.svg" alt=""><span class="brand-name">Srushti Chaukhande</span></a>
@@ -781,10 +780,17 @@ ${tocHTML}
       </aside>
 
       <article class="post">
-        <header id="post-top">
-          <p class="post-meta"><span class="tag">${tag}</span><span>${date}</span>${number ? `<span class="num">Blog #${Number(number)}</span>` : ''}</p>
-          <h1 class="post-title">${title}</h1>
-          ${desc ? `<p class="post-dek">${desc}</p>` : ''}
+        <div class="post-blooms" aria-hidden="true">
+          <span class="bloom" data-sprite="flower" data-stem="2" style="right: 64px"></span>
+          <span class="bloom" data-sprite="puff" data-stem="4" style="right: 40px"></span>
+          <span class="bloom" data-sprite="bud" data-stem="1" style="right: 20px"></span>
+        </div>
+        <header id="post-top" class="post-head">
+          <div class="px-bubble post-bubble">
+            <p class="post-meta"><span class="tag">${tag}</span><span>${date}</span>${number ? `<span class="num">Blog #${Number(number)}</span>` : ''}</p>
+            <h1 class="post-title">${title}</h1>
+            ${desc ? `<p class="post-dek">${desc}</p>` : ''}
+          </div>
         </header>
 
         <div class="prose">
@@ -798,7 +804,7 @@ ${tocHTML}
         </section>
 
         <div class="post-end">
-          <a class="btn" href="technical-posts.html">&larr; All writing</a>
+          <a class="px-btn" href="technical-posts.html">&larr; back to the bookshelf</a>
         </div>
       </article>
     </div>
@@ -816,7 +822,8 @@ ${tocHTML}
 
   <script src="comments.js"><\/script>
   <script src="post.js"><\/script>
-  <script src="leaves.js"><\/script>
+  <script src="solar.js"><\/script>
+  <script src="pixel.js"><\/script>
   <script data-goatcounter="https://srushti.goatcounter.com/count" async src="//gc.zgo.at/count.js"><\/script>
 </body>
 </html>`;
@@ -898,7 +905,7 @@ ${tocHTML}
         await putFile(target, updatedContent, `Add "${title}" to ${target}`, file.sha);
 
         showStatus('publishStatus', 'success',
-          `Published! <a href="https://${OWNER}.github.io/${REPO}/${filename}" target="_blank" style="color:inherit;font-weight:600;">View post</a> (may take a minute for GitHub Pages to deploy)`);
+          `Published! <a href="https://${SITE}/${filename}" target="_blank" style="color:inherit;font-weight:600;">View post</a> (may take a minute for GitHub Pages to deploy)`);
       } catch (e) {
         showStatus('publishStatus', 'error', 'Error: ' + e.message);
       }
