@@ -24,6 +24,9 @@
   const themeUrl = (t) => (live ? new URL(`giscus-${t}.css`, location.href).href : t === 'dark' ? 'dark_dimmed' : 'light');
   const current = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
+  // one thread per post whichever address was used: /post, /post.html and /post/ all map to "post"
+  const term = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '') || 'home';
+
   const s = document.createElement('script');
   s.src = 'https://giscus.app/client.js';
   Object.entries({
@@ -31,7 +34,8 @@
     'data-repo-id': CONFIG.repoId,
     'data-category': CONFIG.category,
     'data-category-id': CONFIG.categoryId,
-    'data-mapping': 'pathname',
+    'data-mapping': 'specific',
+    'data-term': term,
     'data-strict': '1',
     'data-reactions-enabled': '1',
     'data-emit-metadata': '0',
