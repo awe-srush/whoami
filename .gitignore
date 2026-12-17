@@ -1,2 +1,5 @@
 # Studio drafts handed over for publishing: private, never committed
 drafts/
+
+# Python bytecode
+__pycache__/
