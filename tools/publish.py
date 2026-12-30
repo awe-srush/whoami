@@ -15,7 +15,7 @@ What it does, the same way every time:
   * pulls images out of the draft into assets/posts/<slug>/fig-N.<ext>
   * gives H2s ids for the contents rail; external links open in a new tab
   * adds the book to the top of ul.books#posts-<shelf> in blog.html, with the same
-    colour / size rules the old admin page used
+    colour / size rules the desk uses (desk/worker/compose.ts)
 """
 import argparse, base64, datetime, glob, html, json, os, re, sys
 
