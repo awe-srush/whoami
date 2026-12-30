@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.wrangler/
+# secrets for running it on your own laptop
+.dev.vars

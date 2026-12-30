@@ -1,0 +1,59 @@
+{
+	// The writing desk: https://write.srushtichaukhande.dev
+	// Secrets are NOT here (this repo is public). Set them with `npx wrangler secret put NAME`:
+	//   OWNER_EMAIL   the one address login codes are sent to
+	//   GITHUB_TOKEN  fine-grained token: this repo only, Contents read and write
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "desk",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"routes": [
+		{
+			"pattern": "write.srushtichaukhande.dev",
+			"custom_domain": true
+		}
+	],
+	"workers_dev": false,
+	"preview_urls": false,
+	"assets": {
+		"directory": "dist",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*",
+			"/preview/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "desk",
+			"migrations_dir": "migrations",
+			"database_id": "2746b899-ddd4-428c-8f81-cd71d14d1780"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "PICTURES",
+			"id": "1e01556564f749368a40a56ae2dd965b"
+		}
+	],
+	"send_email": [
+		{
+			"name": "EMAIL"
+		}
+	],
+	"vars": {
+		"SITE_URL": "https://srushtichaukhande.dev",
+		"FROM_EMAIL": "desk@srushtichaukhande.dev",
+		"GITHUB_REPO": "awe-srush/whoami",
+		"GITHUB_BRANCH": "main",
+		"GITHUB_API": "https://api.github.com"
+	},
+	"observability": {
+		"enabled": true
+	}
+}
